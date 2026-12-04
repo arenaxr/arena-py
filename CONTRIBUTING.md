@@ -14,6 +14,8 @@ This document covers **development rules and conventions** specific to this repo
 
 **All `setup.py` package dependencies must use exact, pegged versions** (no `^`, `~`, or `*` ranges). This prevents version drift across environments and ensures reproducible builds for security. Dependencies in `tools/` and `examples/` may use minimum-version constraints (e.g., `>=`) since they are not distributed as part of the package.
 
+**Dependency rollups.** Title a PR that updates dependencies the software ships with, such as a monthly rollup, `fix(deps): ...` (for example `fix(deps): roll up the December dependency updates`), and give its commit the same subject. release-please leaves `chore` and `build` commits out of the changelog and opens no release PR for them, so a `chore(deps):` rollup never gets released. Keep `chore(deps):` for updates that ship nothing, such as development, test or CI tooling.
+
 ### 3. PyPI Compatibility — Avoid Relative Links in README
 
 **Do not use relative markdown links inside the `README.md`.** Because the README is ingested and rendered on external package indices like PyPI, relative links (e.g., `[Contributing](CONTRIBUTING.md)`) will break. Always use absolute URLs pointing back to the GitHub repository.
